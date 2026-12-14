@@ -5,7 +5,7 @@ A modern and responsive cryptocurrency tracking web application built with React
 
 ## 🌐 Deployment
 
-you can see my web site on:
+you can see my web site on :
 
 - [You can see my website here](https://crypto-web-app-rouge.vercel.app)
 
