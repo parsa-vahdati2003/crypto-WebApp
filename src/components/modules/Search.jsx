@@ -41,16 +41,16 @@ function Search({ currency, setCurrency }) {
   }, [search]);
   return (
     // className="px-2 border-2 border-blue-950 rounded-md text-white"
-    <div className="relative mt-12.5">
+    <div className="relative mt-8 md:mt-12.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-5 px-2 sm:px-6 lg:px-25">
       <input
-        className=" w-75 h-12.5 p-2.5 text-lg text-white bg-[#23242e] border-none rounded-md ml-25 mr-5"
+        className="w-full sm:w-75 h-12.5 p-2.5 text-base sm:text-lg text-white bg-[#23242e] border-none rounded-md focus:outline-none"
         type="text"
         placeholder="Search..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
       <select
-        className="focus:outline-none bg-[#23242e] h-12.5 border-none rounded-md text-white px-2.5"
+        className="w-full sm:w-auto focus:outline-none bg-[#23242e] h-12.5 border-none rounded-md text-white px-2.5"
         name=""
         id=""
         onChange={(e) => setCurrency(e.target.value)}
@@ -66,7 +66,7 @@ function Search({ currency, setCurrency }) {
         </option>
       </select>
       {(!!coins.length || isLoading) && (
-        <div className="[&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar]:bg-transparent absolute text-center left-25 top-16.5 w-75 h-100 rounded-md overflow-y-scroll bg-[#18181c] border-2 border-solid border-[#22262e] p-5">
+        <div className="[&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar]:bg-transparent absolute z-20 text-center left-2 right-2 sm:left-6 sm:right-auto lg:left-25 top-14.5 sm:top-16.5 sm:w-75 max-h-80 sm:h-100 rounded-md overflow-y-scroll bg-[#18181c] border-2 border-solid border-[#22262e] p-4 sm:p-5">
           {isLoading && (
             <RotatingLines
               width="50px"
@@ -79,7 +79,7 @@ function Search({ currency, setCurrency }) {
             {coins.map((coin) => {
               return (
                 <li
-                  className="flex gap-2 mb-4 pb-2 border-b-2 border-solid border-[#22262e]"
+                  className="flex items-center gap-2 mb-4 pb-2 border-b-2 border-solid border-[#22262e]"
                   key={coin.id}
                 >
                   <img className="size-7" src={coin.thumb} alt={coin.name} />

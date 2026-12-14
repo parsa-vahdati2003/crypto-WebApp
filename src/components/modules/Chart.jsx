@@ -27,59 +27,59 @@ function Chart({ chart, setChart }) {
   };
 
   return (
-    <div className="fixed top-0 left-0 size-full backdrop-blur-xs">
+    <div className="fixed top-0 left-0 z-50 size-full backdrop-blur-xs overflow-y-auto p-3 sm:p-4">
       <span
-        className="inline-block text-2xl font-bold bg-[#cb1e1e] text-white size-9 text-center leading-8 roudned-md cursor-pointer mt-7  ml-7"
+        className="inline-block text-2xl font-bold bg-[#cb1e1e] text-white size-9 text-center leading-8 rounded-md cursor-pointer mt-2 sm:mt-7 ml-2 sm:ml-7"
         onClick={() => setChart(null)}
       >
         x
       </span>
-      <div className="w-200 m-auto p-5 mt-12.5 border-2 border-[#404042] rounded-xl bg-[#18181ce6]">
-        <div className="flex text-center m-[0_10px_30px]">
+      <div className="w-full max-w-200 m-auto p-4 sm:p-5 mt-4 sm:mt-12.5 border-2 border-[#404042] rounded-xl bg-[#18181ce6]">
+        <div className="flex items-center text-center mb-5 sm:mb-7.5 mx-1 sm:mx-2.5">
           <img
-            className="size-10 mr-5"
+            className="size-8 sm:size-10 mr-3 sm:mr-5"
             src={chart.coin.image}
             alt={chart.coin.name}
           />
-          <p className="text-2xl font-bold">{chart.coin.name}</p>
+          <p className="text-xl sm:text-2xl font-bold">{chart.coin.name}</p>
         </div>
-        <div className="w-190 h-75">
+        <div className="w-full h-56 sm:h-75">
           <ChartComponent data={convertData(chart, type)} type={type} />
         </div>
-        <div onClick={typeHandler} className="mt-8 flex justify-center gap-15">
+        <div onClick={typeHandler} className="mt-6 sm:mt-8 flex flex-wrap justify-center gap-2 sm:gap-6 md:gap-15">
           <button
-            className={`${type === "prices" ? "MySelected" : null} my-2.5 mx-5 bg-[#18181cdb] border border-[#3874ff] text-[#3874ff] text-lg py-1.5 px-2.5 rounded-md cursor-pointer `}
+            className={`${type === "prices" ? "MySelected" : null} my-1 sm:my-2.5 mx-1 sm:mx-5 bg-[#18181cdb] border border-[#3874ff] text-[#3874ff] text-sm sm:text-lg py-1 sm:py-1.5 px-2.5 rounded-md cursor-pointer `}
             type="button"
           >
             Prices
           </button>
           <button
-            className={`${type === "market_caps" ? "MySelected" : null} my-2.5 mx-5 bg-[#18181cdb] border border-[#3874ff] text-[#3874ff] text-lg py-1.5 px-2.5 rounded-md cursor-pointer `}
+            className={`${type === "market_caps" ? "MySelected" : null} my-1 sm:my-2.5 mx-1 sm:mx-5 bg-[#18181cdb] border border-[#3874ff] text-[#3874ff] text-sm sm:text-lg py-1 sm:py-1.5 px-2.5 rounded-md cursor-pointer `}
             type="button"
           >
             Market Caps
           </button>
           <button
-            className={`${type === "total_volumes" ? "MySelected" : null} my-2.5 mx-5 bg-[#18181cdb] border border-[#3874ff] text-[#3874ff] text-lg py-1.5 px-2.5 rounded-md cursor-pointer `}
+            className={`${type === "total_volumes" ? "MySelected" : null} my-1 sm:my-2.5 mx-1 sm:mx-5 bg-[#18181cdb] border border-[#3874ff] text-[#3874ff] text-sm sm:text-lg py-1 sm:py-1.5 px-2.5 rounded-md cursor-pointer `}
             type="button"
           >
             Total Volumes
           </button>
         </div>
 
-        <div className="flex justify-center gap-15 my-2.5">
-          <div className="flex text-lg">
+        <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-3 sm:gap-8 md:gap-15 my-3 sm:my-2.5">
+          <div className="flex text-sm sm:text-base md:text-lg">
             <p className="mr-2 text-[#3874ff] font-bold">
               Prices :
               <span className="text-white">$ {chart.coin.current_price}</span>
             </p>
           </div>
-          <div className="flex text-lg">
+          <div className="flex text-sm sm:text-base md:text-lg">
             <p className="mr-2 text-[#3874ff] font-bold">
               ATH : <span className="text-white">$ {chart.coin.ath}</span>
             </p>
           </div>
-          <div className="flex text-lg">
+          <div className="flex text-sm sm:text-base md:text-lg">
             <p className="mr-2 text-[#3874ff] font-bold">
               Market Cap :
               <span className="text-white"> {chart.coin.market_cap}</span>

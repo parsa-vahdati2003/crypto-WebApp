@@ -13,7 +13,7 @@ function TabelCoin({ coins, isLoading, currency, setChart }) {
   console.log(coins);
 
   return (
-    <div className="flex justify-center mt-12.5 mx-25 min-h-250">
+    <div className="flex justify-center mt-8 md:mt-12.5 mx-2 sm:mx-6 lg:mx-25 min-h-150 md:min-h-250 overflow-x-auto">
       {isLoading ? (
         <RotatingLines
           visible={true}
@@ -27,15 +27,15 @@ function TabelCoin({ coins, isLoading, currency, setChart }) {
           wrapperClass=""
         />
       ) : (
-        <table className="block overflow-y-scroll breakPointNormal:overflow-y-hidden  breakPointNormal:table  w-full  border-collapse">
+        <table className="w-full min-w-150 border-collapse">
           <thead className="border-b-2 border-white">
             <tr>
-              <th className=" text-xl text-left py-4">Coin</th>
-              <th className="text-xl text-left py-4">Name</th>
-              <th className="text-xl text-left py-4">Price</th>
-              <th className="text-xl text-left py-4">24h</th>
-              <th className="text-xl text-left py-4">Total Volume</th>
-              <th className="py-4"></th>
+              <th className="text-sm sm:text-base md:text-xl text-left py-3 md:py-4 px-2 md:px-0 whitespace-nowrap">Coin</th>
+              <th className="text-sm sm:text-base md:text-xl text-left py-3 md:py-4 px-2 md:px-0 whitespace-nowrap">Name</th>
+              <th className="text-sm sm:text-base md:text-xl text-left py-3 md:py-4 px-2 md:px-0 whitespace-nowrap">Price</th>
+              <th className="text-sm sm:text-base md:text-xl text-left py-3 md:py-4 px-2 md:px-0 whitespace-nowrap">24h</th>
+              <th className="text-sm sm:text-base md:text-xl text-left py-3 md:py-4 px-2 md:px-0 whitespace-nowrap">Total Volume</th>
+              <th className="py-3 md:py-4 px-2 md:px-0"></th>
             </tr>
           </thead>
           <tbody>
@@ -102,30 +102,30 @@ const TabelRow = ({ coin, currency, setChart }) => {
   // Handle null or undefined price changes
   const change = price_change ?? 0;
   return (
-    <tr className="h-20 border-b border-[#22262e] font-semibold text-lg">
-      <td>
+    <tr className="h-16 md:h-20 border-b border-[#22262e] font-semibold text-sm sm:text-base md:text-lg">
+      <td className="px-2 md:px-0 whitespace-nowrap">
         <div
           onClick={showHandler}
-          className="flex items-center cursor-pointer gap-4"
+          className="flex items-center cursor-pointer gap-2 sm:gap-4"
         >
-          <img className="size-10" src={image} alt={name} />
-          <span className="font-semibold text-lg text-[#9fa6b7]">
+          <img className="size-7 sm:size-9 md:size-10 shrink-0" src={image} alt={name} />
+          <span className="font-semibold text-sm sm:text-base md:text-lg text-[#9fa6b7]">
             {symbol.toUpperCase()}
           </span>
         </div>
       </td>
-      <td>{name}</td>
-      <td>
+      <td className="px-2 md:px-0 whitespace-nowrap">{name}</td>
+      <td className="px-2 md:px-0 whitespace-nowrap">
         {currency === "usd" ? "$" : currency === "eur" ? "€" : "¥"}
         {current_price.toLocaleString()}
       </td>
 
-      <td className={price_change > 0 ? "text-[#57bc7c]" : "text-[#d33636]"}>
+      <td className={`px-2 md:px-0 whitespace-nowrap ${price_change > 0 ? "text-[#57bc7c]" : "text-[#d33636]"}`}>
         {change.toFixed(2)}%
       </td>
-      <td>{total_volume.toLocaleString()}</td>
-      <td>
-        <img src={change > 0 ? chartUp : chartDown} alt="chart image" />
+      <td className="px-2 md:px-0 whitespace-nowrap">{total_volume.toLocaleString()}</td>
+      <td className="px-2 md:px-0 min-w-12">
+        <img className="w-14 sm:w-auto" src={change > 0 ? chartUp : chartDown} alt="chart image" />
       </td>
     </tr>
   );
